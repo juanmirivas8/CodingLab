@@ -1,0 +1,111 @@
+# MenuLab local services. Run from the repository root:
+#   podman compose -f MenuLab/deploy/compose.yaml up -d
+# Never remove the volumes unless you really want to lose the local database.
+name: menulab
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in deploy/.env}
+    ports:
+      - "14330:1433"
+    volumes:
+      - menulab-sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  mailpit:
+    image: docker.io/axllent/mailpit:latest
+    ports:
+      - "8025:8025"   # web UI
+      - "1025:1025"   # SMTP
+
+  # Telemetry viewer (OpenTelemetry over OTLP), in memory only. Runs in both modes.
+  # Host ports 18890 (UI) / 18891 (OTLP gRPC) / 18892 (OTLP HTTP) -> container 18888 / 18889 / 18890.
+  # Note: host 18890 is the UI, not the container's OTLP HTTP port. DotNetLab already uses host 18888/18889.
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"   # local only: no frontend or OTLP auth
+      DASHBOARD__OTLP__AUTHMODE: Unsecured
+      DASHBOARD__FRONTEND__AUTHMODE: Unsecured
+      # Browser telemetry reaches the dashboard through the web relay, so no CORS is configured here.
+    ports:
+      - "18890:18888"
+      - "18891:18889"
+      - "18892:18890"
+
+  # ---- Optional `app` profile: the whole stack as containers ----
+  #   podman compose -f MenuLab/deploy/compose.yaml --profile app up -d --build
+  # Uses the same host ports as the host workflow: run one or the other.
+  db-deploy:
+    profiles: ["app"]
+    build:
+      context: ../backend
+      dockerfile: src/MenuLab.Database/Containerfile
+    image: localhost/menulab-db-deploy:latest
+    environment:
+      MENULAB_CONNECTION_STRING: "Server=sqlserver,1433;Database=MenuLab;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    profiles: ["app"]
+    build:
+      context: ../backend
+      dockerfile: src/MenuLab.Api/Containerfile
+    image: localhost/menulab-api:latest
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__DeployDacpacOnStartup: "false"
+      ConnectionStrings__MenuLab: "Server=sqlserver,1433;Database=MenuLab;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+      Email__SmtpHost: mailpit
+      Email__SmtpPort: "1025"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://aspire-dashboard:18889
+      OTEL_SERVICE_NAME: menulab-api
+      # Optional OAuth providers: empty means "not configured" (provider stays hidden).
+      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
+      Authentication__Microsoft__ClientId: ${MICROSOFT_CLIENT_ID:-}
+      Authentication__Microsoft__ClientSecret: ${MICROSOFT_CLIENT_SECRET:-}
+      Authentication__Facebook__AppId: ${FACEBOOK_APP_ID:-}
+      Authentication__Facebook__AppSecret: ${FACEBOOK_APP_SECRET:-}
+    ports:
+      - "5280:8080"
+    depends_on:
+      db-deploy:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ../web
+      dockerfile: Containerfile
+    image: localhost/menulab-web:latest
+    init: true   # forward SIGTERM to node
+    environment:
+      MENULAB_API_URL: http://api:8080
+      # The web server exports over OTLP/HTTP (the gRPC exporter cannot be bundled), so it targets the HTTP port.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://aspire-dashboard:18890
+      OTEL_SERVICE_NAME: menulab-web
+      MENULAB_OTLP_RELAY_TARGET: http://aspire-dashboard:18890
+      MENULAB_PUBLIC_ORIGIN: http://localhost:4280
+    ports:
+      - "4280:4280"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  menulab-sqldata:

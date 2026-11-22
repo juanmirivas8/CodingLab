@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../MenuLab.SharedKernel/MenuLab.SharedKernel.csproj" />
+    <ProjectReference Include="../MenuLab.Tenancy/MenuLab.Tenancy.csproj" />
+    <ProjectReference Include="../MenuLab.Governance/MenuLab.Governance.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Facebook" />
+    <PackageReference Include="AspNet.Security.OAuth.Apple" />
+    <PackageReference Include="MailKit" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MenuLab.Api" />
+    <InternalsVisibleTo Include="MenuLab.UnitTests" />
+    <InternalsVisibleTo Include="MenuLab.IntegrationTests" />
+  </ItemGroup>
+</Project>

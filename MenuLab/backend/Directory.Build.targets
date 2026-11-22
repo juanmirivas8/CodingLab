@@ -1,0 +1,12 @@
+<Project>
+  <!-- Projects that set IncludeMenuLabDacpac=true get the database dacpac copied next to their output
+       (the API deploys it at start-up in Development; integration tests deploy it into a test container). -->
+  <ItemGroup Condition="'$(IncludeMenuLabDacpac)' == 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src/MenuLab.Database/MenuLab.Database.sqlproj"
+                      ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyMenuLabDacpac" AfterTargets="Build" Condition="'$(IncludeMenuLabDacpac)' == 'true'">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)src/MenuLab.Database/bin/$(Configuration)/MenuLab.Database.dacpac"
+          DestinationFolder="$(OutDir)Database" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../MenuLab.SharedKernel/MenuLab.SharedKernel.csproj" />
+    <ProjectReference Include="../MenuLab.Tenancy/MenuLab.Tenancy.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MenuLab.Api" />
+    <InternalsVisibleTo Include="MenuLab.Identity" />
+    <InternalsVisibleTo Include="MenuLab.UnitTests" />
+    <InternalsVisibleTo Include="MenuLab.IntegrationTests" />
+  </ItemGroup>
+</Project>

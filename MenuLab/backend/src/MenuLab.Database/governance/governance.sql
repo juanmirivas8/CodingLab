@@ -1,0 +1,2 @@
+CREATE SCHEMA [governance] AUTHORIZATION [dbo];
+GO

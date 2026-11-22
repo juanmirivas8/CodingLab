@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MenuLab.SharedKernel/MenuLab.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/Modules/MenuLab.Tenancy/MenuLab.Tenancy.csproj" />
+    <ProjectReference Include="../../src/Modules/MenuLab.Governance/MenuLab.Governance.csproj" />
+    <ProjectReference Include="../../src/Modules/MenuLab.Identity/MenuLab.Identity.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

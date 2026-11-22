@@ -1,0 +1,17 @@
+# MenuLab web (Angular SSR server) image for the optional `app` compose profile (build context: MenuLab/web).
+FROM docker.io/library/node:26-alpine AS build
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM docker.io/library/node:26-alpine
+WORKDIR /app
+COPY --from=build /src/dist/menulab-web ./dist/menulab-web
+# MENULAB_API_URL: where /api/** is proxied; set by compose to the api service.
+ENV NODE_ENV=production \
+    PORT=4280
+EXPOSE 4280
+USER node
+CMD ["node", "dist/menulab-web/server/server.mjs"]

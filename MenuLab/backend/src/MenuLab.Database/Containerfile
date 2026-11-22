@@ -1,0 +1,15 @@
+# One-off schema deploy for the `app` compose profile (build context: MenuLab/backend).
+# Builds the dacpac, then publishes it with SqlPackage using MenuLab.Local.publish.xml and exits.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY src/MenuLab.Database/ src/MenuLab.Database/
+COPY dotnet-tools.json ./
+RUN dotnet build src/MenuLab.Database/MenuLab.Database.sqlproj -c Release \
+ && dotnet tool install microsoft.sqlpackage --version 170.5.96 --tool-path /tools
+
+FROM mcr.microsoft.com/dotnet/runtime:10.0
+COPY --from=build /tools /tools
+COPY --from=build /src/src/MenuLab.Database/bin/Release/MenuLab.Database.dacpac /deploy/MenuLab.Database.dacpac
+COPY --from=build /src/src/MenuLab.Database/MenuLab.Local.publish.xml /deploy/MenuLab.Local.publish.xml
+# MENULAB_CONNECTION_STRING is provided by compose.
+ENTRYPOINT ["/bin/sh", "-c", "exec /tools/sqlpackage /Action:Publish /SourceFile:/deploy/MenuLab.Database.dacpac /Profile:/deploy/MenuLab.Local.publish.xml /TargetConnectionString:\"$MENULAB_CONNECTION_STRING\""]

@@ -1,0 +1,15 @@
+# MenuLab API image for the optional `app` compose profile (build context: MenuLab/backend).
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish src/MenuLab.Api/MenuLab.Api.csproj -c Release -o /app
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+# The schema is published by the db-deploy service, never at API start-up in containers.
+ENV ASPNETCORE_HTTP_PORTS=8080 \
+    Database__DeployDacpacOnStartup=false
+EXPOSE 8080
+USER $APP_UID
+ENTRYPOINT ["dotnet", "MenuLab.Api.dll"]

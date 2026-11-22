@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MenuLab.Api/MenuLab.Api.csproj" />
+    <Project Path="src/MenuLab.Database/MenuLab.Database.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" />
+    <Project Path="src/MenuLab.SharedKernel/MenuLab.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/MenuLab.Governance/MenuLab.Governance.csproj" />
+    <Project Path="src/Modules/MenuLab.Identity/MenuLab.Identity.csproj" />
+    <Project Path="src/Modules/MenuLab.Tenancy/MenuLab.Tenancy.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MenuLab.IntegrationTests/MenuLab.IntegrationTests.csproj" />
+    <Project Path="tests/MenuLab.UnitTests/MenuLab.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <IncludeMenuLabDacpac>true</IncludeMenuLabDacpac>
+    <UserSecretsId>menulab-api-6f1d9c2e</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.DacFx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MenuLab.SharedKernel/MenuLab.SharedKernel.csproj" />
+    <ProjectReference Include="../Modules/MenuLab.Tenancy/MenuLab.Tenancy.csproj" />
+    <ProjectReference Include="../Modules/MenuLab.Governance/MenuLab.Governance.csproj" />
+    <ProjectReference Include="../Modules/MenuLab.Identity/MenuLab.Identity.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MenuLab.IntegrationTests" />
+  </ItemGroup>
+</Project>
