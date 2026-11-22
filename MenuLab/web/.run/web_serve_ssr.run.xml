@@ -1,0 +1,27 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="web: serve SSR build (4280)" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="serve:ssr:menulab-web" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="PORT" value="4280" />
+      <env name="OTEL_EXPORTER_OTLP_ENDPOINT" value="http://localhost:18892" />
+      <env name="MENULAB_OTLP_RELAY_TARGET" value="http://localhost:18892" />
+      <env name="MENULAB_PUBLIC_ORIGIN" value="http://localhost:4280" />
+    </envs>
+    <method v="2">
+      <option name="NpmBeforeRunTask" enabled="true">
+        <package-json value="$PROJECT_DIR$/package.json" />
+        <command value="run" />
+        <scripts>
+          <script value="build" />
+        </scripts>
+        <node-interpreter value="project" />
+        <envs />
+      </option>
+    </method>
+  </configuration>
+</component>

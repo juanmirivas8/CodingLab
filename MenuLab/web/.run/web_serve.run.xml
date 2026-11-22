@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="web: serve (dev, 4280)" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="start" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="OTEL_EXPORTER_OTLP_ENDPOINT" value="http://localhost:18892" />
+      <env name="MENULAB_OTLP_RELAY_TARGET" value="http://localhost:18892" />
+      <env name="MENULAB_PUBLIC_ORIGIN" value="http://localhost:4280" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

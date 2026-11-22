@@ -88,6 +88,8 @@ npm run build
 npm test
 ```
 
+JetBrains IDEs (WebStorm/IntelliJ/Rider) opened on `MenuLab/web/` pick up the shared run configurations in `web/.run/`: serve (with the host-workflow telemetry env vars), debug in browser, serve + debug, test, build, and serve SSR build.
+
 ### Optional `app` profile (whole stack in containers)
 
 ```sh

@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="web: serve + debug" type="CompoundRunConfigurationType">
+    <toRun name="web: serve (dev, 4280)" type="js.build_tools.npm" />
+    <toRun name="web: debug in browser" type="JavascriptDebugType" />
+    <method v="2" />
+  </configuration>
+</component>
