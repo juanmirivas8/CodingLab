@@ -1,6 +1,7 @@
 ﻿// ==================== IMPORTS ====================
 import { ConsoleLogger } from './Implementations/ConsoleLogger';
 import { TextTransformer } from './Implementations/TextTransformer';
+import { WitcherTimeline } from './Implementations/WitcherTimeline';
 
 // ==================== GLOBAL INSTANCES ====================
 const logger = new ConsoleLogger();
@@ -112,6 +113,11 @@ function executeSelectedFunction(): void {
 
 document.addEventListener('DOMContentLoaded', (): void => {
     populateTextPlaygroundDropdown();
+
+    const timelineRoot = document.getElementById('witcherTimeline');
+    if (timelineRoot) {
+        new WitcherTimeline(timelineRoot);
+    }
 
     // Add click event listener to the "Go !" button
     const textPlaygroundButton = document.getElementById('textPlaygroundButton') as HTMLButtonElement;

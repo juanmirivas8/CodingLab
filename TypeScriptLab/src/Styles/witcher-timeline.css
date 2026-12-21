@@ -1,0 +1,61 @@
+/* Witcher timeline: dark card scoped to #witcherTimeline */
+#witcherTimeline {
+    --wt-bg: #0f1413;
+    --wt-bg2: #161d1b;
+    --wt-line: #2b3734;
+    --wt-ink: #ece8df;
+    --wt-mute: #a9b3ae;
+    --wt-steel: #9fb0b8;
+    --wt-red: #d23a48;
+    background: var(--wt-bg);
+    color: var(--wt-ink);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+}
+
+#witcherTimeline .wt-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+#witcherTimeline .wt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#witcherTimeline .wt-chips button {
+    min-height: 40px; padding: 0 16px; border-radius: 20px; cursor: pointer;
+    border: 1px solid var(--wt-line); background: var(--wt-bg2); color: inherit; font: inherit;
+}
+#witcherTimeline .wt-chips button[aria-pressed="true"] { background: var(--wt-ink); color: var(--wt-bg); border-color: var(--wt-ink); }
+#witcherTimeline .wt-search {
+    flex: 1 1 200px; min-height: 40px; padding: 0 14px; border-radius: 20px;
+    border: 1px solid var(--wt-line); background: var(--wt-bg2); color: inherit; font: inherit;
+}
+#witcherTimeline .wt-eras { display: flex; gap: 18px; overflow-x: auto; padding: 10px 0; font-size: 15px; }
+#witcherTimeline .wt-eras a { color: var(--wt-mute); text-decoration: none; white-space: nowrap; }
+#witcherTimeline .wt-eras a:hover { color: var(--wt-ink); }
+
+#witcherTimeline .wt-era { margin-top: 28px; }
+#witcherTimeline .wt-era header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--wt-line); }
+#witcherTimeline .wt-era h3 { margin: 0; font-size: 26px; color: var(--wt-ink); }
+#witcherTimeline .wt-span { color: var(--wt-red); font-weight: 700; }
+#witcherTimeline .wt-era header p { flex-basis: 100%; margin: 0; color: var(--wt-mute); }
+
+#witcherTimeline .wt-list { list-style: none; margin: 0; padding: 0; position: relative; }
+#witcherTimeline .wt-list::before { content: ""; position: absolute; left: calc(7.5em + 11px); top: 0; bottom: 0; width: 2px; background: var(--wt-line); }
+#witcherTimeline .wt-ev { display: grid; grid-template-columns: 7.5em 24px minmax(0, 1fr); padding: 16px 0; }
+#witcherTimeline .wt-date { text-align: right; padding-right: 14px; font-weight: 700; font-size: 15px; color: var(--wt-steel); }
+#witcherTimeline .wt-dot { width: 12px; height: 12px; margin: 6px auto 0; border-radius: 50%; background: var(--wt-bg); border: 2px solid var(--wt-steel); position: relative; z-index: 1; }
+#witcherTimeline .wt-key .wt-dot { width: 16px; height: 16px; margin-top: 4px; background: var(--wt-red); border-color: var(--wt-red); }
+#witcherTimeline .wt-key .wt-date { color: var(--wt-ink); }
+#witcherTimeline .wt-content { padding-left: 14px; }
+#witcherTimeline .wt-content h4 { margin: 0; font-size: 19px; color: var(--wt-ink); }
+#witcherTimeline .wt-content p { margin: .35em 0 0; max-width: 70ch; color: #d4d0c6; }
+#witcherTimeline .wt-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 14px; }
+#witcherTimeline .wt-tags span { padding: 2px 10px; border-radius: 12px; background: var(--wt-bg2); border: 1px solid var(--wt-line); color: var(--wt-mute); }
+#witcherTimeline .wt-src-libro { color: #e6c9cc !important; border-color: #5a2c31 !important; }
+#witcherTimeline .wt-src-juego { color: #c9d7de !important; border-color: #33505d !important; }
+#witcherTimeline .wt-src-lore { color: #cfdccf !important; border-color: #3d5242 !important; }
+#witcherTimeline mark { background: #d23a4855; color: inherit; border-radius: 3px; }
+#witcherTimeline .wt-empty, #witcherTimeline .wt-count { color: var(--wt-mute); }
+
+@media (max-width: 600px) {
+    #witcherTimeline .wt-list::before { left: 5px; }
+    #witcherTimeline .wt-ev { grid-template-columns: 24px minmax(0, 1fr); }
+    #witcherTimeline .wt-date { grid-column: 2; text-align: left; padding: 0 0 2px 14px; order: -1; }
+    #witcherTimeline .wt-dot { grid-row: 1 / 3; grid-column: 1; margin: 4px 0 0; }
+    #witcherTimeline .wt-content { grid-column: 2; }
+}
